@@ -270,6 +270,10 @@ for(i in 1:nrow(df)){
 }
   
 ##line breaks [manually input columns] ----
+  #if this is for Fire assessments, MAKE SURE TO REMOVE THE <br> FROM THE LAST THREE PARAGRAPH STARTS...
+    #...after opening the output in Excel!!!
+  
+  
 numbblocks <- c(3) # Change to the columns that need line breaks between paragraphs
     #add blank line after each paragraph
     for(a in 1:length(numbblocks)){

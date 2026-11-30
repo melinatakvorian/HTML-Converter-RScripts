@@ -36,13 +36,13 @@
     # input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-    input_installation_folder <- "Pituffik Space Base" #corresponds to shortName on the installation_info.xlsx
-    input_SME_folder <- "/TerrestrialVegetation/Word to HTML Conversion"
+    input_installation_folder <- "Fort Yukon LRRS" #corresponds to shortName on the installation_info.xlsx
+    input_SME_folder <- "/Vegetation_Habitats/Word to HTML Conversion"
     
     # Select this if the installation is qualitative (no veg groups or 1 row stating there are no veg groups)
     # IF IT IS qualitative, some of the code to create the df_veg file won't work
     #   That is ok! We technically only use the df_bio dataframe to create our output veg file
-    qualitative <- TRUE
+    qualitative <- FALSE
     
     #the final file name will start with this and will get the date added
     subject <- "Veg"
@@ -52,7 +52,6 @@
 
   input_dir <-  paste0(input_umbrella, input_installation_folder, input_SME_folder) 
   current_date <- format(Sys.Date(), "%Y%m%d")  # e.g., "2025-09-24"
-  installation_info <- readxl::read_xlsx("Installation_IDs.xlsx")
   
 
 #ERROR CATCH: open files ----
@@ -83,7 +82,8 @@
       output = html_file,
       from = "docx",
       to = "html",
-      standalone = TRUE
+      standalone = TRUE,
+      args = c("--wrap=none")
     )
     
     xml2::read_html(html_file)
@@ -247,8 +247,8 @@
       last <- as.numeric(length(nlist))
       
       # Define indices for bioclimatic and vegetation sections
-      bio_indices <- c(1:8, last) # Bioclimatic sections
-      veg_indices <- c(1:3, 9:(last - 1)) # Vegetation sections
+      bio_indices <- c(1:3, last) # Bioclimatic sections
+      veg_indices <- c(1:3, 4:(last - 1)) # Vegetation sections
       
       
       #Create BIO table list
@@ -270,8 +270,7 @@
 
 #unfold the results list to be able to create a dataframe
   all_headings_bio <- unique(unlist(lapply(results_bio, names)))
-  all_headings_veg <- c("SITENAME", "SITEID", "INRMPNAME")
-  all_headings_veg <- append(all_headings_veg, unique(unlist(lapply(results_veg, names))))
+  all_headings_veg <- unique(unlist(lapply(results_veg, names)))
 
 # Create dataframe and input HTML in proper sections ----
   
@@ -365,19 +364,9 @@
         }
       }
 
-  ##Delete empty columns ----
-    test <- df_veg
-    empty_cols <- c()
-      
-    for(i in 1:ncol(test)){
-      if(all(is.na(test[[i]]))){
-        empty_cols[length(empty_cols)+1] <- i
-      }else if(all(test[[i]] == "")){
-        empty_cols[length(empty_cols)+1] <- i
-      }
-    }
-      
-    df_veg <- df_veg[ , -empty_cols]
+  ##Delete Vulnerability Score column ----
+    df_veg <- df_veg %>% 
+        select(-`Vegetation Group Vulnerability Score`)
 
 #make Exposure Icon column for Anthony
 df_veg[, 'Exposure_Icon'] <- "Extreme Heat, Drought, Vector Borne Disease, Invasive Species, Seasonal Timing, Fire/Flooding"
@@ -392,17 +381,38 @@ df_veg[, 'Exposure_Icon'] <- "Extreme Heat, Drought, Vector Borne Disease, Invas
       df_bio$References[i] <- temp_string2
     }
 
-# add full SITENAME, SITEID ----
-  key <- match(input_installation_folder, installation_info$FolderName)
-  
-  if(!is.na(key)){
-    df_bio[,"SITENAME"] <- installation_info$`SITENAME/InstallationNames`[key]
-    df_bio[,"SITEID"] <- installation_info$SITEID[key]
-    
-    df_veg[,"SITENAME"] <- installation_info$`SITENAME/InstallationNames`[key]
-    df_veg[,"SITEID"] <- installation_info$SITEID[key]
-  }else(print("No match found in installation database"))
+# run paragraph notation remover ----
+cols_to_change <- c("SITEID", "New_Vegetation_Group", "Vegetation Group Vulnerability Score: Moderate/Near", 
+                    "Vegetation Group Vulnerability Score: Moderate/Far", "Vegetation Group Vulnerability Score: High/Near", 
+                    "Vegetation Group Vulnerability Score: High/Far")
 
+df_veg <- p_be_gone(df_veg, cols_to_change)
+
+df_bio <- p_be_gone(df_bio, "SITEID")
+
+# add full SITENAME, SITEID ----
+bio_and_veg <- list(df_bio, df_veg)
+
+for(a in 1:length(bio_and_veg)){
+  dataframe <- bio_and_veg[[a]]
+  
+  for(b in 1:nrow(dataframe)){
+  installation_info <- readxl::read_xlsx("Installation_IDs.xlsx", sheet=1)
+  
+  #create SITENAME and assign the value from the corresponding row of the excel spreadsheet according to SITEID
+  SITENAME <- installation_info$SITENAME[installation_info$SITEID == dataframe$SITEID[b]]
+  
+  #assign the correct SITENAME to that row of data
+  dataframe[b,"SITENAME"] <- SITENAME
+  
+  #move the SITENAME to the correct row 
+  dataframe <- dataframe %>% relocate(SITENAME, .after = SITEID)
+  bio_and_veg[[a]] <- dataframe
+  }
+}
+
+df_bio <- bio_and_veg[[1]]
+df_veg <- bio_and_veg[[2]]
 
 # If installation is qualitative, this will format and export the code correctly
 if(qualitative == TRUE){

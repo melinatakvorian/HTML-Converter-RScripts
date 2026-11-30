@@ -29,21 +29,21 @@ invisible(lapply(packages, library, character.only = TRUE))
 
 # ----TEXT FOR YOU TO CHANGE-----------
 # Select which installation folder you're working in
-input_installation_folder <- "Kirtland AFB"
+input_installation_folder <- "Fort Yukon LRRS"
 
 # Write if working on AF (AIR FORCE) or Navy (NAVY):
 # inst_sheet = "NAVY"
 inst_sheet = "AIR FORCE"
 
 # If Navy, select which region
-navy_region = "Southeast Region"
+#navy_region = "Southeast Region"
 
 # Select which analysis you're doing and the name of the file folder
 #PAY ATTENTION TO THE DIRECTION OF THE SLASHES. THEY HAVE TO BE CHANGED TO FORWARD SLASHES, AS SHOWN BELOW
-input_SME_folder <- "/Climate/Word to HTML Conversion" 
+input_SME_folder <- "/WildlandFire/Word to HTML Conversion" 
 
 #the final file name will start with this and will get the date added
-subject <- "Climate"
+subject <- "Fire"
 project_name <- paste0(subject, "_", input_installation_folder)
 
 # this will select which base to select your data from
@@ -270,7 +270,7 @@ for(i in 1:nrow(df)){
 }
   
 ##line breaks [manually input columns] ----
-numbblocks <- c(5) # Change to the columns that need line breaks between paragraphs
+numbblocks <- c(3) # Change to the columns that need line breaks between paragraphs
     #add blank line after each paragraph
     for(a in 1:length(numbblocks)){
       col_num <- numbblocks[[a]]
@@ -284,7 +284,25 @@ numbblocks <- c(5) # Change to the columns that need line breaks between paragra
       }
     }
  
+##paragraph indentation ----
+  #if this is for Fire assessments, MAKE SURE TO REMOVE THE INDENT FROM THE LAST THREE PARAGRAPH STARTS...
+    #...after opening the output in Excel!!!
   
+  numbblocks <- c(3) # Change to the columns that need INDENTS before paragraphs
+  #add indent at the start of each paragraph
+  for(a in 1:length(numbblocks)){
+    col_num <- numbblocks[[a]]
+    for(b in 1:nrow(df)){
+      if(is.na(df[[col_num]][b])) next
+      
+      #replace each <p> to <p style=text-indent:15px;>
+      temp_string <- df[[col_num]][b]
+      temp_string1 <- stringr::str_replace_all(temp_string, "<p>", '<p style=text-indent:15px;>')
+      df[[col_num]][b] <- temp_string1
+    }
+  }
+  
+
   
   #for Hydro Qualitative conversion 
   # for(i in 1:nrow(df)){

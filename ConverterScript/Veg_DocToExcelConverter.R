@@ -222,7 +222,26 @@
     }
     return(df)
   }
-
+  
+# ----- * replace the last instance of a substring -----
+  replace_all_except_last <- function(s, from, to) {
+    # Find the last occurrence of `from`
+    matches <- gregexpr(from, s, fixed = TRUE)[[1]]
+    
+    # No occurrences — return as-is
+    if (matches[1] == -1){return(s)}
+    
+    last_pos <- tail(matches, 1)
+    last_len <- attr(matches, "match.length") |> tail(1)
+    
+    # Split into before and after (inclusive of) the last match
+    before <- substr(s, 1, last_pos - 1)
+    after  <- substr(s, last_pos, nchar(s))
+    
+    # Replace all occurrences in the prefix, leave the tail unchanged
+    paste0(gsub(from, to, before, fixed = TRUE), after)
+  }
+  
 # RUN ----
   
   #initialize objects for storing file info
@@ -371,7 +390,7 @@
 #make Exposure Icon column for Anthony
 df_veg[, 'Exposure_Icon'] <- "Extreme Heat, Drought, Vector Borne Disease, Invasive Species, Seasonal Timing, Fire/Flooding"
 
-  ##references hanging indent ----
+##references hanging indent ----
     #add REFERENCES SECTION HANGING INDENT <p style=padding-left:15px;text-indent:-15px;> 
     for(i in 1:nrow(df_bio)){
       df_bio$References[i]
@@ -380,6 +399,22 @@ df_veg[, 'Exposure_Icon'] <- "Extreme Heat, Drought, Vector Borne Disease, Invas
       temp_string2 <- stringr::str_replace_all(temp_string1, "<p>", "<p style=padding-left:15px;text-indent:-15px;>")
       df_bio$References[i] <- temp_string2
     }
+
+##line breaks [manually input columns] ----
+
+  numbblocks <- c(7) # Change to the columns that need line breaks between paragraphs
+  #add blank line after each paragraph
+  for(a in 1:length(numbblocks)){
+    col_num <- numbblocks[[a]]
+    for(b in 1:nrow(df_veg)){
+      if(is.na(df_veg[[col_num]][b])) next
+      
+      #replace each </p> to </p> <br>
+      temp_string <- df_veg[[col_num]][b]
+      temp_string1 <- replace_all_except_last(temp_string, "</p>", "</p> <br>")
+      df_veg[[col_num]][b] <- temp_string1
+    }
+  }
 
 # run paragraph notation remover ----
 cols_to_change <- c("SITEID", "New_Vegetation_Group", "Vegetation Group Vulnerability Score: Moderate/Near", 

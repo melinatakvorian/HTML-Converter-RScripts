@@ -29,14 +29,14 @@ invisible(lapply(packages, library, character.only = TRUE))
 
 # ----TEXT FOR YOU TO CHANGE-----------
 # Select which installation folder you're working in
-input_installation_folder <- "Clear SFS"
+input_installation_folder <- "NAS Whidbey Island"
 
 # Write if working on AF (AIR FORCE) or Navy (NAVY):
-# inst_sheet = "NAVY"
-inst_sheet = "AIR FORCE"
+inst_sheet = "NAVY"
+# inst_sheet = "AIR FORCE"
 
 # If Navy, select which region
-navy_region = "Southeast Region"
+navy_region = "Northwest Region"
 
 # Select which analysis you're doing and the name of the file folder
 #PAY ATTENTION TO THE DIRECTION OF THE SLASHES. THEY HAVE TO BE CHANGED TO FORWARD SLASHES, AS SHOWN BELOW

@@ -31,15 +31,15 @@
     #the broad folder structure
     
     #AIR FORCE  
-      #input_umbrella <- "N:/RStor/CEMML/ClimateChange/1_USAFClimate/1_USAF_Natural_Resources/20_2_0004_RevisitingPhase1/"
+      input_umbrella <- "N:/RStor/CEMML/ClimateChange/1_USAFClimate/1_USAF_Natural_Resources/20_2_0004_RevisitingPhase1/"
     
     #NAVY
-      input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
+      #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "NSA Cutler"
-      installation_type <- "Navy" #"Navy"
-      input_SME_folder <- "/TEVA/TEVA Write-Ups/Word to HTML Conversion"
+      input_installation_folder <- "Indian Mountain LRRS"
+      installation_type <- "Air Force" #"Navy"
+      input_SME_folder <- "/Fish and Wildlife_T&E/T&E"
     
     #the final file name will start with this and will get the date added
       subject <- "TEVA"
@@ -104,22 +104,24 @@
 
 # change old column names for TEVA ----
   
-  df <- df %>% rename(
-    SpeciesIDNum = `SppID#` ,
-    ReferencesTxt = `References and Credits`,
-    FirstHabitat = `1st_Habitat`,
-    SecondHabitat = `2nd_Habitat`,
-    ThirdHabitat = `3rd_Habitat`,
-    FourthHabitat = `4th_Habitat`,
-    BreedingStatus = `Breeding Status:`,
-    FedTxt = `Federal Status:`,
-    StateTxt = `State Status:`,
-    AdditionalStatus = `Other Status:`,
-    Presence = `Presence:`
-  )
+  # df <- df %>% rename(
+  #   SpeciesIDNum = `SppID#` ,
+  #   ReferencesTxt = `References and Credits`,
+  #   FirstHabitat = `1st_Habitat`,
+  #   SecondHabitat = `2nd_Habitat`,
+  #   ThirdHabitat = `3rd_Habitat`,
+  #   FourthHabitat = `4th_Habitat`,
+  #   BreedingStatus = `Breeding Status:`,
+  #   FedTxt = `Federal Status:`,
+  #   StateTxt = `State Status:`,
+  #   AdditionalStatus = `Other Status:`,
+  #   Presence = `Presence:`
+  # )
   # 
   # df <- df %>% select(-c('SITENAME', '1st_Habitat_Icon', '2nd_Habitat_Icon', '3rd_Habitat_Icon', '4th_Habitat_Icon', 'Vuln#', 'VulnColor', 'Conf#', 'NE_Color', 'OE_Color', 'S_Color', 'AC_Color'))
-  # df$SITEID <- 1
+  
+  df <- df %>% rename(
+     ReferencesTxt = `References and Credits`)
   
 # change old column names for FWVA ----
   
@@ -132,7 +134,7 @@
   #   HabitatCommIDNum = `HabitatCommID#`
   # )
   
- # df <- df %>% rename(SpeciesIDNum = `SppID#`)
+ df <- df %>% rename(SpeciesIDNum = `SppID#`)
  # df <- df %>% rename(ReferencesTxt = `References and Credits`)
   
 # run paragraph notation editor ----
@@ -221,7 +223,7 @@
   df_bold <- color_vuln_text(df_bold, installation_type)
 
 #line breaks [manually input columns] ----
-  numbblocks <- c(24, 33) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
+  numbblocks <- c(24, 37) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
     #should be c(18, 25) for FWVAs and c(24, 33) for TEVAs
   #add blank line after each paragraph
   for(a in 1:length(numbblocks)){

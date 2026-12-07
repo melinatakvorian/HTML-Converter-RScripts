@@ -31,17 +31,17 @@ invisible(lapply(packages, library, character.only = TRUE))
  
 # ----TEXT FOR YOU TO CHANGE-----------
   # Select which installation folder you're working in
-  input_installation_folder <- "Cannon AFB"
+  input_installation_folder <- "NAS Whidbey Island"
 
   # Write if working on AF (AIR FORCE) or Navy (NAVY):
-  # inst_sheet = "NAVY"
-  inst_sheet = "AIR FORCE"
+  inst_sheet = "NAVY"
+  # inst_sheet = "AIR FORCE"
 
   # If Navy, select which region
-  navy_region = "MidLant Region"
+  # navy_region = "MidLant Region"
   # navy_region = "Southeast Region"
   # navy_region = "Hawaii Region"
-  # navy_region = "Northwest Region"
+  navy_region = "Northwest Region"
   
   # Select which analysis you're doing (shouldn't need to change)
   input_SME_folder <- "/Hydrology/Word to HTML" 

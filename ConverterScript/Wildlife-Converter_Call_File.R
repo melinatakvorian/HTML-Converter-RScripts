@@ -37,12 +37,12 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "Travis AFB"
+      input_installation_folder <- "Indian Mountain LRRS"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/TEVA/Word to HTML Conversion"
+      input_SME_folder <- "/Fish and Wildlife_T&E/F&W/Word to HTML Conversion"
     
     #the final file name will start with this and will get the date added
-      subject <- "TEVA"
+      subject <- "FWVA"
       project_name <- paste0(subject, "_", input_installation_folder) 
     
     #####NO MORE CHANGES --- -- -- -- --- - - -- -- - -  - - - - -  --- - - - - - - --- --- --- -- ---
@@ -223,8 +223,8 @@
   df_bold <- color_vuln_text(df_bold, installation_type)
 
 #line breaks [manually input columns] ----
-  numbblocks <- c(24, 37) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
-    #should be c(18, 25) for FWVAs and c(24, 37) for TEVAs
+  numbblocks <- c(18, 28) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
+    #should be c(18, 28) for FWVAs and c(24, 37) for TEVAs
   #add blank line after each paragraph
   for(a in 1:length(numbblocks)){
     col_num <- numbblocks[[a]]
@@ -239,8 +239,8 @@
   }
   
   if(subject == "FWVA"){
-    numbblocks <- c(7) # Change to the columns that need line breaks between lines (the VegGroupings section)
-    #should be 7 for FWVAs
+    numbblocks <- c(6) # Change to the columns that need line breaks between lines (the VegGroupings section)
+    #should be 6 for FWVAs
     #add blank line after each veg group
     for(a in 1:length(numbblocks)){
       col_num <- numbblocks[[a]]

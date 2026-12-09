@@ -37,9 +37,9 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "Indian Mountain LRRS"
+      input_installation_folder <- "Travis AFB"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/Fish and Wildlife_T&E/T&E"
+      input_SME_folder <- "/TEVA/Word to HTML Conversion"
     
     #the final file name will start with this and will get the date added
       subject <- "TEVA"
@@ -120,8 +120,8 @@
   # 
   # df <- df %>% select(-c('SITENAME', '1st_Habitat_Icon', '2nd_Habitat_Icon', '3rd_Habitat_Icon', '4th_Habitat_Icon', 'Vuln#', 'VulnColor', 'Conf#', 'NE_Color', 'OE_Color', 'S_Color', 'AC_Color'))
   
-  df <- df %>% rename(
-     ReferencesTxt = `References and Credits`)
+  # df <- df %>% rename(
+  #    ReferencesTxt = `References and Credits`)
   
 # change old column names for FWVA ----
   
@@ -134,7 +134,7 @@
   #   HabitatCommIDNum = `HabitatCommID#`
   # )
   
- df <- df %>% rename(SpeciesIDNum = `SppID#`)
+ # df <- df %>% rename(SpeciesIDNum = `SppID#`)
  # df <- df %>% rename(ReferencesTxt = `References and Credits`)
   
 # run paragraph notation editor ----
@@ -224,7 +224,7 @@
 
 #line breaks [manually input columns] ----
   numbblocks <- c(24, 37) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
-    #should be c(18, 25) for FWVAs and c(24, 33) for TEVAs
+    #should be c(18, 25) for FWVAs and c(24, 37) for TEVAs
   #add blank line after each paragraph
   for(a in 1:length(numbblocks)){
     col_num <- numbblocks[[a]]

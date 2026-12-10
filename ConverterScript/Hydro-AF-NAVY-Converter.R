@@ -31,17 +31,20 @@ invisible(lapply(packages, library, character.only = TRUE))
  
 # ----TEXT FOR YOU TO CHANGE-----------
   # Select which installation folder you're working in
-  input_installation_folder <- "NAS Whidbey Island"
+  input_installation_folder <- "Wake Island Airfield, Kokee AFS, Mt Kaala AFS"
 
   # Write if working on AF (AIR FORCE) or Navy (NAVY):
-  inst_sheet = "NAVY"
-  # inst_sheet = "AIR FORCE"
+  # inst_sheet = "NAVY"
+  inst_sheet = "AIR FORCE"
 
   # If Navy, select which region
   # navy_region = "MidLant Region"
   # navy_region = "Southeast Region"
   # navy_region = "Hawaii Region"
   navy_region = "Northwest Region"
+  
+  # If the AIR FORCE installation is qualitative, select so here (T). Otherwise, it should stay as qual = F
+  qual = F
   
   # Select which analysis you're doing (shouldn't need to change)
   input_SME_folder <- "/Hydrology/Word to HTML" 
@@ -802,7 +805,9 @@ for(file in seq_along(results_disr)){
   }
   
   # For AF only: need to split into historical and scenario, by cutting off first row from the rest
-  if (inst_sheet == "AIR FORCE") {
+  # Adding new code for if it's qualitative Air Force
+  
+  if (inst_sheet == "AIR FORCE" & qual == F) {
     output_file_hist <- output_file[1,]
     output_file_scen <- output_file[2:5,]
     

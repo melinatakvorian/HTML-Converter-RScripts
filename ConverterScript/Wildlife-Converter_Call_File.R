@@ -37,9 +37,9 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "Nellis AFB, NTTR"
+      input_installation_folder <- "Beale AFB"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/FWVA"
+      input_SME_folder <- "/Fish and Wildlife"
     
     #the final file name will start with this and will get the date added
       subject <- "FWVA" #"TEVA"
@@ -135,7 +135,7 @@
   # )
   
  # df <- df %>% rename(SpeciesIDNum = `SppID#`)
-  df <- df %>% rename(HabitatCommIDNum = `HabitatCommID#`)
+ # df <- df %>% rename(HabitatCommIDNum = `HabitatCommID#`)
  # df <- df %>% rename(ReferencesTxt = `References and Credits`)
   
 # run paragraph notation editor ----

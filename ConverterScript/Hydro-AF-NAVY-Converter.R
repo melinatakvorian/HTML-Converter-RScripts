@@ -31,17 +31,17 @@ invisible(lapply(packages, library, character.only = TRUE))
  
 # ----TEXT FOR YOU TO CHANGE-----------
   # Select which installation folder you're working in
-  input_installation_folder <- "Wake Island Airfield, Kokee AFS, Mt Kaala AFS"
+  input_installation_folder <- "NSA Panama City"
 
   # Write if working on AF (AIR FORCE) or Navy (NAVY):
-  # inst_sheet = "NAVY"
-  inst_sheet = "AIR FORCE"
+  inst_sheet = "NAVY"
+  # inst_sheet = "AIR FORCE"
 
   # If Navy, select which region
   # navy_region = "MidLant Region"
-  # navy_region = "Southeast Region"
+  navy_region = "Southeast Region"
   # navy_region = "Hawaii Region"
-  navy_region = "Northwest Region"
+  # navy_region = "Northwest Region"
   
   # If the AIR FORCE installation is qualitative, select so here (T). Otherwise, it should stay as qual = F
   qual = F

@@ -33,16 +33,16 @@
   
   # ----TEXT FOR YOU TO CHANGE-----------
   # Select which installation folder you're working in
-  input_installation_folder <- "NS Norfolk"
+  input_installation_folder <- "NAVSTA Mayport"
   
   # Write if working on AF (AIR FORCE) or Navy (NAVY):
   inst_sheet = "NAVY"
   # inst_sheet = "AIR FORCE"
   
   # If Navy, select which region
-  navy_region = "MidLant Region"
-  # navy_region = "Southeast Region"
-  # navy_region = "Hawaii Region"
+  #navy_region = "MidLant Region"
+  navy_region = "Southeast Region"
+  #navy_region = "Hawaii Region"
   
   # Select which analysis you're doing (shouldn't need to change)
   input_SME_folder <- "/Vegetation_Habitats/Word to HTML Conversion" 

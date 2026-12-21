@@ -39,10 +39,10 @@
     #the specific folder inside the Document to HTML Table Converter where the input files are
       input_installation_folder <- "Kokee AFS"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/Fish and Wildlife_T&E/TEVAs"
+      input_SME_folder <- "/Fish and Wildlife_T&E/FWVA"
     
     #the final file name will start with this and will get the date added
-      subject <- "TEVA" #"TEVA"
+      subject <- "FWVA" #"TEVA"
       project_name <- paste0(subject, "_", input_installation_folder) 
     
     #####NO MORE CHANGES --- -- -- -- --- - - -- -- - -  - - - - -  --- - - - - - - --- --- --- -- ---
@@ -224,7 +224,7 @@
   df_bold <- color_vuln_text(df_bold, installation_type)
 
 #line breaks [manually input columns] ----
-  numbblocks <- c(24, 37) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
+  numbblocks <- c(18, 28) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
     #should be c(18, 28) for FWVAs and c(24, 37) for TEVAs
   #add blank line after each paragraph
   for(a in 1:length(numbblocks)){

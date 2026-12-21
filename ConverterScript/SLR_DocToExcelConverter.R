@@ -31,14 +31,14 @@ invisible(lapply(packages, library, character.only = TRUE))
 
 # ----TEXT FOR YOU TO CHANGE-----------
 # Select which installation folder you're working in
-input_installation_folder <- "WPNSTA Yorktown"
+input_installation_folder <- "JB Pearl Harbor Hickam"
 
 # Write if working on AF (AIR FORCE) or Navy (NAVY):
 inst_sheet = "NAVY"
 # inst_sheet = "AIR FORCE"
 
 # If Navy, select which region
-navy_region = "MidLant Region"
+navy_region = "Hawaii Region"
 
 # Select which analysis you're doing and the name of the file folder
 #PAY ATTENTION TO THE DIRECTION OF THE SLASHES. THEY HAVE TO BE CHANGED TO FORWARD SLASHES, AS SHOWN BELOW
@@ -346,7 +346,8 @@ numbblocks <- c(5,7) # Change to the columns that need line breaks between parag
 
 # Export final files ----
   
-  # Figure out what output to use (AF vs NAVY) ############# MA ADDED THIS TO MAKE SURE THE RIGHT OUTPUT COMES OUT, ALSO FILENAME HAS CHANGED TO REFLECT THIS
+  # Figure out what output to use (AF vs NAVY) ############# MA ADDED THIS TO MAKE SURE THE RIGHT OUTPUT COMES OUT, 
+    #...ALSO FILENAME HAS CHANGED TO REFLECT THIS
   if (inst_sheet == "NAVY") {
     output_file <- df_navy
   } else {

@@ -37,9 +37,9 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "Beale AFB"
+      input_installation_folder <- "Eglin"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/TEVA/Word to HTML Conversion"
+      input_SME_folder <- "/TEVA/Finished TEVAs"
     
     #the final file name will start with this and will get the date added
       subject <- "TEVA" #"TEVA"

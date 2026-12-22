@@ -37,9 +37,9 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "Kokee AFS"
+      input_installation_folder <- "King Salmon Airport"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/Fish and Wildlife_T&E/FWVA"
+      input_SME_folder <- "/Fish and Wildlife_T&E/FWVA/Word to HTML Conversion"
     
     #the final file name will start with this and will get the date added
       subject <- "FWVA" #"TEVA"

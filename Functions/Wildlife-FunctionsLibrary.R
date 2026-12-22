@@ -215,7 +215,7 @@ hex_codes <- function(df, report_type, installation_type){
         VulnerabilityResult == "HIGH" ~ "#f49e0b",
         VulnerabilityResult == "MODERATE" ~ "#f2e750",
         VulnerabilityResult == "LOW" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(VulnColor, .after = VulnerabilityResult)
     
     #Confidence
@@ -233,7 +233,7 @@ hex_codes <- function(df, report_type, installation_type){
         NE_Level == "High" ~ "#f49e0b",
         NE_Level == "Moderate" ~ "#f2e750",
         NE_Level == "Low" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(NE_Color, .after = NE_Level)
     
     #OT_Level
@@ -242,7 +242,7 @@ hex_codes <- function(df, report_type, installation_type){
         OE_Level == "High" ~ "#f49e0b",
         OE_Level == "Moderate" ~ "#f2e750",
         OE_Level == "Low" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(OE_Color, .after = OE_Level)
     
     #S_Level
@@ -251,7 +251,7 @@ hex_codes <- function(df, report_type, installation_type){
         S_Level == "High" ~ "#f49e0b",
         S_Level == "Moderate" ~ "#f2e750",
         S_Level == "Low" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(S_Color, .after = S_Level)
     
     #AC_Text
@@ -261,7 +261,7 @@ hex_codes <- function(df, report_type, installation_type){
         AC_Level == "High" ~ "#b2e109",
         AC_Level == "Moderate" ~ "#f2e750",
         AC_Level == "Low" ~ "#f49e0b",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(AC_Color, .after = AC_Level)
   }else if(report_type == "FWVA" && installation_type == "Air Force"){
     ##FWVAs
@@ -284,7 +284,7 @@ hex_codes <- function(df, report_type, installation_type){
         VulnerabilityResult == "HIGH" ~ "#f49e0b",
         VulnerabilityResult == "MODERATE" ~ "#f2e750",
         VulnerabilityResult == "LOW" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(VulnColor, .after = 'VulnNum')
     
     #E_Level
@@ -293,7 +293,7 @@ hex_codes <- function(df, report_type, installation_type){
         E_Level == "High" ~ "#f49e0b",
         E_Level == "Moderate" ~ "#f2e750",
         E_Level == "Low" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(E_Color, .after = E_Level)
     
     
@@ -303,7 +303,7 @@ hex_codes <- function(df, report_type, installation_type){
         S_Level == "High" ~ "#f49e0b",
         S_Level == "Moderate" ~ "#f2e750",
         S_Level == "Low" ~ "#b2e109",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(S_Color, .after = S_Level)
     
     
@@ -313,7 +313,7 @@ hex_codes <- function(df, report_type, installation_type){
         AC_Level == "High" ~ "#b2e109",
         AC_Level == "Moderate" ~ "#f2e750",
         AC_Level == "Low" ~ "#f49e0b",
-        TRUE ~ "none"
+        TRUE ~ "error, invalid input"
       )) %>% relocate(AC_Color, .after = AC_Level)
   }
   else if(report_type == "TEVA" && installation_type == "Navy"){

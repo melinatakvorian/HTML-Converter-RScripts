@@ -39,7 +39,7 @@
     #the specific folder inside the Document to HTML Table Converter where the input files are
       input_installation_folder <- "Eglin"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/TEVA/Finished TEVAs"
+      input_SME_folder <- "/TEVA"
     
     #the final file name will start with this and will get the date added
       subject <- "TEVA" #"TEVA"
@@ -102,6 +102,14 @@
     }
   }
 
+  df <- df %>%
+    mutate(ReferencesTxt = coalesce(ReferencesTxt, `References and Credits`, `References & Credits`)) %>%
+    select(-c(`References and Credits`, `References & Credits`))
+  
+  df <- df %>%
+    mutate(ReferencesTxt = coalesce(ReferencesTxt, `Reference and Credits`)) %>%
+    select(-`Reference and Credits`)
+  
 # change old column names for TEVA ----
   
   # df <- df %>% rename(
@@ -134,7 +142,7 @@
   #   HabitatCommIDNum = `HabitatCommID#`
   # )
   
- # df <- df %>% rename(SpeciesIDNum = `SppID#`)
+ df <- df %>% rename(SpeciesIDNum = `SppIDNum`)
  # df <- df %>% rename(HabitatCommIDNum = `HabitatCommID#`)
  # df <- df %>% rename(ReferencesTxt = `References and Credits`)
   

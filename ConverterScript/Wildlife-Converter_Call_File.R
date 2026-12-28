@@ -37,7 +37,7 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "Eglin"
+      input_installation_folder <- "New Boston SFS"
       installation_type <- "Air Force" #"Navy"
       input_SME_folder <- "/TEVA/Word to HTML Conversion"
     
@@ -103,16 +103,12 @@
   }
 
   df <- df %>%
-    mutate(ReferencesTxt = coalesce(ReferencesTxt, `References and Credits`, `References & Credits`)) %>%
-    select(-c(`References and Credits`, `References & Credits`))
+    mutate(ReferencesTxt = coalesce(ReferencesTxt, `References and Credits`)) %>%
+    select(-c(`References and Credits`))
   
   df <- df %>%
-    mutate(ReferencesTxt = coalesce(ReferencesTxt, `Reference and Credits`)) %>%
-    select(-`Reference and Credits`)
-  
-  df <- df %>% 
-    mutate(SpeciesIDNum = coalesce(SpeciesIDNum, SppIDNum, `SppID#`)) %>% 
-    select(-c(SppIDNum, `SppID#`))
+    mutate(FourthHabitat = coalesce(FourthHabitat, Fourth_Habitat)) %>%
+    select(-Fourth_Habitat)
   
 # change old column names for TEVA ----
   

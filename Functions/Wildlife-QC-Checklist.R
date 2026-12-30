@@ -95,12 +95,24 @@ invisible(lapply(packages, library, character.only = TRUE))
 ## Confidence ----
   ## Is this in PascalCase?
 
+    case_result <- find.case(df$Confidence, case = "mixed")
+    
+    if(case_result != TRUE){
+      cat("Some Confidence scores in this run are not properly capitalized. They should be Pascal Case. Correct and re-run.")
+    }
 
 ## NE_Text ----
   ## Are there double-headings?
-  
+    for(i in 1:nrow(df)){
+      if(contains(df$NE_Text[i], "NE")){
+        cat("Species: ", df$CommonName, "row: ", i, " has an unecessary heading within the text. Remove this and re-run.")
+      }
+    }
+    
   ## Are there any periods at the end of the lists?
 
+    
+    
 ## OE_Text ----
   ## Are there double-headings?
   

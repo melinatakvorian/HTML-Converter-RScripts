@@ -35,17 +35,25 @@ invisible(lapply(packages, library, character.only = TRUE))
     
     for(i in 1:nrow(df)){
       statuses_row <- c(df$FedTxt[i], df$StateTxt[i], df$AdditionalStatus[i])
-      if(any(statuses_row) == "" | any(is.na(statuses_row))){
-        status_blanks <- status_blanks + 1
+      
+      for(status in 1:length(statuses_row)){
+        
+        if(statuses_row[status] == "" | is.na(statuses_row[status])){
+          status_blanks <- status_blanks + 1
+        }
+        return(status_blanks)
       }
-      return(status_blanks)
+    }
+    
+    if(status_blanks != 0){
       cat("MISSING PROTECTIONS STATUS: \n", "There are _", status_blanks, "_ rows with blank statuses in this run. \n")
     }
+
 
 ## Installation Presence -----
   ## Are there any "Confirmed on the Installation" that have NO BreedingPresence? Are there any "Potential to Exist" that have a BreedingPresence?
     for(i in 1:nrow(df)){
-      if(df$Presence[i] == "Confirmed on the installation" && df$BreedingStatus == ""){
+      if(any(df$Presence[i] == "Confirmed on the installation") && any(df$BreedingStatus[i] == "")){
         cat("MISSING BREEDING STATUS: \n Species: ", df$CommonName[i], " in row", i, 
             "is Confirmed on the installation, but missing a breeding status.")
       }
@@ -61,23 +69,35 @@ invisible(lapply(packages, library, character.only = TRUE))
 
 ## Habitats ----
   ## Are there any blanks in the FirstHabitat column?
-    if(any(df$FirstHabitat) == "" | is.na(any(df$FirstHabitat))){
-      cat("There is at least one row of this dataset that is missing a FirstHabitat. Correct this and re-run the Converter.")
+    for(i in 1:nrow(df)){
+        if(df$FirstHabitat[i] == "" | is.na(df$FirstHabitat[i])){
+          cat("There is at least one row of this dataset that is missing a FirstHabitat. Correct this and re-run the Converter.")
+        }
     }
+
   ## Do these names match the Icons names EXACTLY?
-    SVG_folder <- "N:/RStor/CEMML/ClimateChange/0_Natural Resources Teams/GIS/SVGIcons"
-    SVG_list <- list.files(path = done_files, pattern = "\\.shp$")
+    SVG_path <- "N:/RStor/CEMML/ClimateChange/0_Natural Resources Teams/GIS/SVGIcons"
+    SVG_list <- list.files(path = SVG_path, pattern = "\\.png$")
     
     SVG_Icons <- gsub("_", " ", SVG_list)
+    
+    #remove .shp ending to be able to run comparison later
+    for(i in 1:length(SVG_Icons)){
+      strL <- str_length(SVG_Icons[i])
+      newL <- strL - 4
+      SVG_Icons[i] <- str_sub(SVG_Icons[i],1,newL)
+    }
     
     habitat_names <- unique(c(df$FirstHabitat, df$SecondHabitat, df$ThirdHabitat, df$FourthHabitat))
     
     for(i in 1:nrow(df)){
-      row_check <- df[i, c(4:8)] #need to select for the habitat columns only
+      row_check <- df[i, c(10:13)] #need to select for the habitat columns only
       for(a in 1:4){
-        if(row_check[a] != any(SVG_Icons)){
-          cat("HABITATS MISSPELLED: \n Species: ",  df$CommonName[i], "row: ", i,  " habitat number: ", b, " does not match any Habitat Icon. \n", 
-              "To check what acceptable names are, review this list: \n", SVG_list)
+        if(!row_check[[a]] %in% SVG_Icons && row_check[[a]] != ""){
+          hab_name <- row_check[[a]]
+          cat("HABITATS MISSPELLED: \n Species: ",  df$CommonName[i], "row: ", i,  " habitat number: ", a, "/ habitat: '",
+              hab_name, "' does not match any Habitat Icon. \n", 
+              "To check what acceptable names are, print the SVG_Icons object. \n")
           }
       }
     }
@@ -88,7 +108,7 @@ invisible(lapply(packages, library, character.only = TRUE))
     
     case_result <- find.case(df$VulnerabilityResult, case = "upper")
     
-    if(case_result != TRUE){
+    if(all(case_result != TRUE)){
       cat("Some vulnerability scores in this run are not properly capitalized. They should be ALL CAPS. Correct and re-run.")
     }
   
@@ -97,14 +117,14 @@ invisible(lapply(packages, library, character.only = TRUE))
 
     case_result <- find.case(df$Confidence, case = "mixed")
     
-    if(case_result != TRUE){
+    if(all(case_result != TRUE)){
       cat("Some Confidence scores in this run are not properly capitalized. They should be Pascal Case. Correct and re-run.")
     }
 
 ## NE_Text ----
   ## Are there double-headings?
     for(i in 1:nrow(df)){
-      if(contains(df$NE_Text[i], "NE")){
+      if("NE" %in% df$NE_Text[i]){
         cat("Species: ", df$CommonName, "row: ", i, " has an unecessary heading within the text. Remove this and re-run.")
       }
     }

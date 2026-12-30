@@ -8,14 +8,42 @@
 
 # SITEIDs ----
 ## Are they all the same? If they are different, was that on purpose?
+  unique_sites <- unique(df$SITEID)
+  if(length(unique_sites) > 1){
+    cat("NOTICE:\n",
+      "  MULTIPLE SITENAMES: ", unique_sites, "\n",
+      "  There are multiple SITEIDs within this one run. Confirm that this is correct, or edit the Word file and re-run. \n")
+  }
 
 
 # STATUS ----
 ## Are there any missing FED Status, State or OtherStatus entries?
+  status_blanks <- 0
+  
+  for(i in 1:nrow(df)){
+    statuses_row <- c(df$FedTxt[i], df$StateTxt[i], df$AdditionalStatus[i])
+    if(any(statuses_row) == "" | any(is.na(statuses_row))){
+      status_blanks <- status_blanks + 1
+    }
+    return(status_blanks)
+    cat("MISSING PROTECTIONS STATUS: \n", "There are _", status_blanks, "_ rows with blank statuses in this run. \n")
+  }
 
-# Instalation Presence -----
-## Are there any "Confirmed on the Installation" that have no BreedingPresence?
-## Are there any "Potential to Exist" that have a BreedingPresence?
+# Installation Presence -----
+## Are there any "Confirmed on the Installation" that have NO BreedingPresence? Are there any "Potential to Exist" that have a BreedingPresence?
+  for(i in 1:nrow(df)){
+    if(df$Presence[i] == "Confirmed on the installation" && df$BreedingStatus == ""){
+      cat("MISSING BREEDING STATUS: \n Species: ", df$CommonName[i], " in row", i, 
+          "is Confirmed on the installation, but missing a breeding status.")
+    }
+    else if(df$Presence[i] == "Potential to exist on the installation" && !is.na(df$BreedingStatus)){
+      cat("WRONG BREEDING STATUS: \n Species: ",  df$CommonName[i], "row: ", i,  " does not ocur, but has a breeding status.")
+    }
+    else if(df$Presence[i] == ""){
+      cat("MISSING PRESENCE ON INSTALLATION. \n Species: ", 
+          df$CommonName[i], "row: ", i, "is missing 'Confirmed' or 'Potential to exist'  .")
+    }
+  }
 
 
 # Habitats ----

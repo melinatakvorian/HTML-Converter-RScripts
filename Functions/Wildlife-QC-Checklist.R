@@ -18,7 +18,7 @@ if (any(installed_packages == FALSE)) {
 # load packages
 invisible(lapply(packages, library, character.only = TRUE))
 
-# BEFORE ADDED COLUMNS: -----
+# BEFORE MANIPULATING TEXT OR COLUMNS: -----
 
 ## SITEIDs ----
   ## Are they all the same? If they are different, was that on purpose?

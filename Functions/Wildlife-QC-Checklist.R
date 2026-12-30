@@ -17,7 +17,7 @@
 
 
 # STATUS ----
-## Are there any missing FED Status, State or OtherStatus entries?
+## Are there any missing Federal, State or OtherStatus entries?
   status_blanks <- 0
   
   for(i in 1:nrow(df)){
@@ -48,9 +48,28 @@
 
 # Habitats ----
 ## Are there any blanks in the FirstHabitat column?
-
+  if(any(df$FirstHabitat) == "" | is.na(any(df$FirstHabitat))){
+    cat("There is at least one row of this dataset that is missing a FirstHabitat. Correct this and re-run the Converter.")
+  }
 ## Do these names match the Icons names EXACTLY?
-
+  SVG_folder <- "N:/RStor/CEMML/ClimateChange/0_Natural Resources Teams/GIS/SVGIcons"
+  SVG_list <- list.files(path = done_files, pattern = "\\.shp$")
+  
+  SVG_Icons <- gsub("_", " ", SVG_list)
+  
+  habitat_names <- unique(c(df$FirstHabitat, df$SecondHabitat, df$ThirdHabitat, df$FourthHabitat))
+  
+  for(i in 1:nrow(df)){
+    row_check <- df[i, c(4:8)] #need to select for the habitat columns only
+    for(a in 1:4){
+      if(row_check[a] != any(SVG_Icons)){
+        cat("HABITATS MISSPELLED: \n Species: ",  df$CommonName[i], "row: ", i,  " habitat number: ", b, " does not match any Habitat Icon. \n", 
+            "To check what acceptable names are, review this list: \n", SVG_list)
+        }
+    }
+  }
+  
+    
 # Vulnerability Score ----
 # Is this in all caps?
 

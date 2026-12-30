@@ -203,7 +203,7 @@ hex_codes <- function(df, report_type, installation_type){
         VulnerabilityResult == "HIGH" ~ 3,
         VulnerabilityResult == "MODERATE" ~ 2,
         VulnerabilityResult == "LOW" ~ 1,
-        TRUE ~ 1
+        TRUE ~ "error, invalid input"
       )) %>% relocate('VulnNum', .after = VulnerabilityResult)
     
     
@@ -224,7 +224,7 @@ hex_codes <- function(df, report_type, installation_type){
         Confidence == "High" ~ 3,
         Confidence == "Moderate" ~ 2,
         Confidence == "Low" ~ 1,
-        TRUE ~ 1
+        TRUE ~ "error, invalid input"
       )) %>% relocate('ConfNum', .after = Confidence)
     
     #NE_Level
@@ -274,7 +274,7 @@ hex_codes <- function(df, report_type, installation_type){
         VulnerabilityResult == "HIGH" ~ 3,
         VulnerabilityResult == "MODERATE" ~ 2,
         VulnerabilityResult == "LOW" ~ 1,
-        TRUE ~ 1
+        TRUE ~ "error, invalid input"
       )) %>% relocate('VulnNum', .after = VulnerabilityResult)
     
     #VulnColor
@@ -327,7 +327,7 @@ hex_codes <- function(df, report_type, installation_type){
         VulnerabilityResult == "HIGH" ~ 3,
         VulnerabilityResult == "MODERATE" ~ 2,
         VulnerabilityResult == "LOW" ~ 1,
-        TRUE ~ 1
+        TRUE ~ "error, invalid input"
       )) %>% relocate('VulnNum', .after = VulnerabilityResult)
     
     #Confidence
@@ -336,7 +336,7 @@ hex_codes <- function(df, report_type, installation_type){
         Confidence == "High" ~ 3,
         Confidence == "Moderate" ~ 2,
         Confidence == "Low" ~ 1,
-        TRUE ~ 1
+        TRUE ~ "error, invalid input"
       )) %>% relocate('ConfNum', .after = Confidence)
     
   }
@@ -351,7 +351,7 @@ hex_codes <- function(df, report_type, installation_type){
         VulnerabilityResult == "HIGH" ~ 3,
         VulnerabilityResult == "MODERATE" ~ 2,
         VulnerabilityResult == "LOW" ~ 1,
-        TRUE ~ 1
+        TRUE ~ "error, invalid input"
       )) %>% relocate('VulnNum', .after = VulnerabilityResult)
   }
 }

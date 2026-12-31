@@ -55,16 +55,16 @@ invisible(lapply(packages, library, character.only = TRUE))
   ## TEVA only
   ## Are there any "Confirmed on the Installation" that have NO BreedingPresence? Are there any "Potential to Exist" that have a BreedingPresence?
     for(i in 1:nrow(df)){
-      if(any(df$Presence[i] == "Confirmed on the installation") && any(df$BreedingStatus[i] == "")){
+      if(any(df$Presence[i] == "Confirmed on the installation") && df$BreedingStatus[i] == ""){
         cat("MISSING BREEDING STATUS: \n Species: ", df$CommonName[i], " in row", i, 
-            "is Confirmed on the installation, but missing a breeding status.")
+            "is Confirmed on the installation, but missing a breeding status. \n")
       }
-      else if(df$Presence[i] == "Potential to exist on the installation" && !is.na(df$BreedingStatus)){
-        cat("WRONG BREEDING STATUS: \n Species: ",  df$CommonName[i], "row: ", i,  " does not ocur, but has a breeding status.")
+      else if(df$Presence[i] == "Potential to exist on the installation" && df$BreedingStatus[i] != ""){
+        cat("WRONG BREEDING STATUS: \n Species: ",  df$CommonName[i], "row: ", i,  " does not ocur, but has a breeding status. \n")
       }
       else if(df$Presence[i] == ""){
         cat("MISSING PRESENCE ON INSTALLATION. \n Species: ", 
-            df$CommonName[i], "row: ", i, "is missing 'Confirmed' or 'Potential to exist'  .")
+            df$CommonName[i], "row: ", i, "is missing 'Confirmed' or 'Potential to exist'. \n ")
       }
     }
 
@@ -160,7 +160,7 @@ invisible(lapply(packages, library, character.only = TRUE))
   
   ## VulnColor -----
     ## not sure what to do here
-    if(any(df$VulnColor) == "error, invalid input"){
+    if(any(df$VulnColor == "error, invalid input")){
       cat("There is a typo in the VulnerabilityResult column that has created an invalid input in the VulnColor column. \n
           Check to make sure that the capitalization and spelling is correct in the VulnerabilityResult column. \n
           Valid entries include: 'VERY HIGH, HIGH, MODERATE, LOW' ")
@@ -168,7 +168,7 @@ invisible(lapply(packages, library, character.only = TRUE))
   
   ## VulnNum -----
     ## Is there a hex code assigned to the vulnerability score?
-    if(any(df$VulnNum) == 999){
+    if(any(df$VulnNum == 999)){
       cat("There is a typo in the VulnerabilityResult column that has created an invalid input in the VulnNum column. \n
           Check to make sure that the capitalization and spelling is correct in the VulnerabilityResult column. \n
           Valid entries include: 'VERY HIGH, HIGH, MODERATE, LOW' ")
@@ -176,7 +176,7 @@ invisible(lapply(packages, library, character.only = TRUE))
   
   ## Confidence Number ----
     ## Are there any 'error, invalid input's?
-    if(any(df$ConfNum) == 999){
+    if(any(df$ConfNum == 999)){
       cat("There is a typo in the Confidence column that has created an invalid input in the ConfNum column. \n
           Check to make sure that the capitalization and spelling is correct in the Confidence column. \n
           Valid entries include: 'High, Moderate, Low'")

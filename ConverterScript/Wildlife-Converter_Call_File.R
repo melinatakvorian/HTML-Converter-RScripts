@@ -37,12 +37,12 @@
       #input_umbrella <- "N:/RStor/CEMML/ClimateChange/2_NavyClimate/Round2_Extremes_INRMP_integ/MidLant Region/"
     
     #the specific folder inside the Document to HTML Table Converter where the input files are
-      input_installation_folder <- "New Boston SFS"
+      input_installation_folder <- "RAF Alconbury_Molesworth"
       installation_type <- "Air Force" #"Navy"
-      input_SME_folder <- "/TEVA/Word to HTML Conversion"
+      input_SME_folder <- "/Fish and Wildlife/Word to HTML Conversion"
     
     #the final file name will start with this and will get the date added
-      subject <- "TEVA" #"TEVA"
+      subject <- "FWVA" #"TEVA"
       project_name <- paste0(subject, "_", input_installation_folder) 
     
     #####NO MORE CHANGES --- -- -- -- --- - - -- -- - -  - - - - -  --- - - - - - - --- --- --- -- ---
@@ -102,13 +102,13 @@
     }
   }
 
-  df <- df %>%
-    mutate(ReferencesTxt = coalesce(ReferencesTxt, `References and Credits`)) %>%
-    select(-c(`References and Credits`))
-  
-  df <- df %>%
-    mutate(FourthHabitat = coalesce(FourthHabitat, Fourth_Habitat)) %>%
-    select(-Fourth_Habitat)
+  # df <- df %>%
+  #   mutate(ReferencesTxt = coalesce(ReferencesTxt, `References and Credits`)) %>%
+  #   select(-c(`References and Credits`))
+  # 
+  # df <- df %>%
+  #   mutate(FourthHabitat = coalesce(FourthHabitat, Fourth_Habitat)) %>%
+  #   select(-Fourth_Habitat)
   
 # change old column names for TEVA ----
   
@@ -232,7 +232,7 @@
   df_bold <- color_vuln_text(df_bold, installation_type)
 
 #line breaks [manually input columns] ----
-  numbblocks <- c(24, 37) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
+  numbblocks <- c(18, 28) # Change to the columns that need line breaks between paragraphs (the VulnSummary, References)
     #should be c(18, 28) for FWVAs and c(24, 37) for TEVAs
   #add blank line after each paragraph
   for(a in 1:length(numbblocks)){
